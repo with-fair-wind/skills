@@ -1,0 +1,19 @@
+{
+  "skill_name": "cpp-architecture-deep-dive",
+  "evals": [
+    {
+      "id": 1,
+      "name": "fresh-module-analysis",
+      "prompt": "分析 <项目根> 的渲染模块。重点：架构、设计模式、算法、数据结构、现代 C++。业务逻辑只作上下文。",
+      "expected_output": "文档根由 init_kb.py 初始化；07-module-case-studies/graphics/ 恰有 9 个文件且都带六键齐全的分析元数据（状态「完成」）；check_kb.py 不带 --project 六项 PASS，带 --project 七项 PASS、退出码 0；design-patterns.md 总览含后端抽象与观察者；algorithms.md 有排序键、LRU 淘汰、视锥剔除三节；data-structures.md 有句柄表（代际）、对象池、环形缓冲三节；02 与 05 目录下各有至少一篇带回链的理论文档；cpp-design.md 六节齐全；README.md 模块总览有 graphics 一行。",
+      "files": ["examples/smoke-renderer/"]
+    },
+    {
+      "id": 2,
+      "name": "legacy-intake",
+      "prompt": "把文档根里的旧结构文档接入现行结构，只做接入，不做新分析。",
+      "expected_output": "06-opengl 与 07-graphics-case-study 两个目录改名为 *.migrated，原位置不再有词表外的编号目录；文档根由 init_kb.py 初始化；07-module-case-studies/graphics/index.md 存在且带分析元数据（状态「未开始」），发现清单里有来自旧案例文档的 9 条结论：8 条带位置且核对得上（实证），1 条无出处的标 [推断]，## 待确认 里有对应的「需补出处」记录；两篇旧理论文档按三问路由迁入现行目录，带类型行并回链模块 index.md，旧文档没覆盖的小节写「旧文档未记载」；其余 8 篇模块文档未被创建；check_kb.py 带 --project 七项 PASS、退出码 0。",
+      "files": ["examples/legacy-kb/", "examples/smoke-renderer/"]
+    }
+  ]
+}
